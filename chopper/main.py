@@ -28,6 +28,10 @@ def main():
             if user_input.strip().lower() in ['exit','quit']:
                 print("👋 Exiting Chopper AI. Goodbye!")
                 sys.exit(0)
+            
+            # Skip empty inputs
+            if not user_input.strip():
+                continue
 
             file_path = files('chopper.prompts').joinpath('chopper_help.txt')
             with file_path.open('r') as file:
